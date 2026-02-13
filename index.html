@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridham | Beyond the Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2d75;
+            --secondary: #ff758f;
+            --accent: #ffb3c1;
+            --dark-text: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background: #fffafa;
+            overflow-x: hidden;
+            color: var(--dark-text);
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #fffafa;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(343,100%,76%,0.15) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(22,100%,77%,0.15) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(343,100%,76%,0.15) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(22,100%,77%,0.15) 0, transparent 50%);
+        }
+
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .pickup-line {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ff2d75, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: none;
+            gap: 25px;
+            padding: 20px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sidebar, .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.08);
+            padding: 35px;
+        }
+
+        .sidebar { flex: 1; text-align: center; height: fit-content; position: sticky; top: 40px; }
+        .content { flex: 2; display: flex; flex-direction: column; gap: 20px; }
+
+        .profile-img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 15px 30px rgba(255, 45, 117, 0.3);
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .highlight-title {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .vibe-card { background: #1e1e1e; color: #fff; border: none; }
+        .chef-card { background: linear-gradient(135deg, #ff4d6d, #ff9472); color: white; border: none; }
+
+        .btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-enter {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 45, 117, 0.4);
+        }
+
+        /* --- VALENTINE BUTTON STYLES --- */
+        .valentine-zone {
+            background: var(--primary);
+            color: white;
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 80px; /* Space for moving button */
+        }
+
+        .btn-yes {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        #noBtn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            z-index: 5;
+            /* Added transition for smoother "teleporting" look */
+            transition: transform 0.1s; 
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <div id="intro-overlay">
+        <p class="pickup-line">"Are you a keyboard? <br> Because you're just my type."</p>
+        <button class="btn btn-enter" onclick="startExperience()">Meet Ridham</button>
+    </div>
+
+    <div class="main-wrapper" id="main-content">
+        <aside class="sidebar">
+            <img src="profile.jpg" alt="Ridham Sisodiya" class="profile-img">
+            <h1 style="margin: 0; font-size: 2.4rem;">Ridham Sisodiya</h1>
+            <p style="color: var(--primary); font-weight: bold; font-size: 1.1rem;">📍 Kota, Rajasthan</p>
+            <p style="opacity: 0.7;">@ridham_dev</p>
+            <hr style="border: 0; border-top: 1px solid rgba(255, 45, 117, 0.2); margin: 30px 0;">
+            <p style="font-style: italic;">"Survived Kota's heat, mastering Robotics, and cooking your favorite meals."</p>
+        </aside>
+
+        <main class="content">
+            <div class="card">
+                <span class="highlight-title">The Heritage</span>
+                <h2 style="margin: 0;">The Best of Both Worlds 🏰</h2>
+                <p>Born in the land of <b>Royals</b> and built in the city of <b>Scholars</b>. I carry Rajasthan's warmth and Kota's sharp logic in everything I do.</p>
+            </div>
+
+            <div class="card">
+                <span class="highlight-title">The Innovation</span>
+                <h2 style="margin: 0;">Robotics Enthusiast 🤖</h2>
+                <p>I don't just solve equations; I build autonomous systems. Participating in <b>national-level robotics events</b> has taught me how to handle pressure.</p>
+            </div>
+
+            <div class="card chef-card">
+                <h2 style="margin: 0;">Master Chef 👨‍🍳</h2>
+                <p style="font-size: 1.1rem; opacity: 0.9;">I engineer flavors. Imagine a guy who can fix your laptop's software and then cook you a 5-star dinner from scratch.</p>
+            </div>
+
+            <div class="card vibe-card">
+                <span class="highlight-title" style="color: #ffb347;">The Question</span>
+                <h2 style="margin: 0;">Why Me? ⚡</h2>
+                <p style="font-size: 1.2rem; line-height: 1.6;">"Why settle for a standard Valentine when you can have a <b>Robotics Engineer</b> who cooks, goes on 2 AM drives, and replies faster than light?"</p>
+            </div>
+
+            <div class="valentine-zone">
+                <h2 style="margin: 0; font-size: 2.5rem;">Will you be my Valentine? 💘</h2>
+                <p style="opacity: 0.9; margin-top: 10px;">System Warning: Declining may result in missing out on the best chef in Kota.</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" onclick="celebrate()">YES, ABSOLUTELY!</button>
+                    <button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('intro-overlay').style.transform = 'translateY(-100%)';
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            }, 800);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            // Constraints to keep button on screen
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: white; text-align: center; padding: 20px;">
+                    <h1 style="font-size: 8rem; margin: 0;">🥘❤️🤖</h1>
+                    <h1 style="color: var(--primary); font-size: 3.5rem;">DEPLOYMENT SUCCESSFUL!</h1>
+                    <p style="font-size: 1.5rem; color: #444;">It's a Match! Ridham is officially your Valentine.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
